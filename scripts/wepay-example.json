@@ -1,0 +1,101 @@
+{
+  "data": {
+    "mtopup": [
+      {
+        "company_id": "12CALL",
+        "company_name": "เอไอเอส วัน-ทู-คอล!",
+        "fee": 0,
+        "minimum_amount": 10,
+        "maximum_amount": 1500,
+        "refundable": true,
+        "denomination": [
+          {
+            "price": 10,
+            "description": null
+          },
+          {
+            "price": 20,
+            "description": null
+          }
+        ]
+      }
+    ],
+    "gtopup": [
+      {
+        "company_id": "ROVTH",
+        "company_name": "Garena RoV (Thailand)",
+        "fee": 5,
+        "minimum_amount": 10,
+        "maximum_amount": 10000,
+        "refundable": false,
+        "denomination": [
+          {
+            "price": 35,
+            "description": "ROV 100 เพชร"
+          },
+          {
+            "price": 175,
+            "description": "ROV 500 เพชร"
+          },
+          {
+            "price": 350,
+            "description": "ROV 1000 เพชร"
+          }
+        ]
+      },
+      {
+        "company_id": "FREEFIRE",
+        "company_name": "Garena Free Fire",
+        "fee": 3,
+        "minimum_amount": 10,
+        "maximum_amount": 5000,
+        "refundable": false,
+        "denomination": [
+          {
+            "price": 25,
+            "description": "Free Fire 100 เพชร"
+          },
+          {
+            "price": 125,
+            "description": "Free Fire 500 เพชร"
+          }
+        ]
+      }
+    ],
+    "cashcard": [
+      {
+        "company_id": "GARENA",
+        "company_name": "Garena Cash Card",
+        "fee": 5,
+        "minimum_amount": 50,
+        "maximum_amount": 1000,
+        "refundable": false
+      },
+      {
+        "company_id": "STEAM",
+        "company_name": "Steam Wallet",
+        "fee": 10,
+        "minimum_amount": 100,
+        "maximum_amount": 5000,
+        "refundable": false
+      }
+    ],
+    "billpay": [
+      {
+        "company_id": "TMW",
+        "company_name": "ทรูมันนี่ วอลเล็ท",
+        "fee": 5,
+        "minimum_amount": 10,
+        "maximum_amount": 30000,
+        "barcode_only": false,
+        "refs": [
+          {
+            "key": "ref1",
+            "name": "หมายเลขโทรศัพท์มือถือ (10 หลัก)"
+          }
+        ],
+        "additional_info": "- ยอดเงินจะเข้าทันทีที่ทำรายการสำเร็จ"
+      }
+    ]
+  }
+}
