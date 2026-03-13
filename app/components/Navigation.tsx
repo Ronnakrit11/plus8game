@@ -75,15 +75,15 @@ export default function Navigation({ session }: { session: Session | null }) {
           className="rounded-2xl backdrop-blur-xl border border-white/10 shadow-[0_10px_30px_rgba(2,6,23,0.6)]"
           style={{ backgroundColor: colors.navbarColor }}
         >
-          <div className="flex justify-between items-center h-14 px-3 sm:px-4">
+          <div className="flex justify-between items-center h-20 px-3 sm:px-4">
           <Link href="/" className="flex items-center space-x-2 group">
             <div className="relative">
               <Image
                 src="/logonew.webp"
                 alt="Logo"
-                width={120}
-                height={120}
-                className="w-auto h-12 object-contain transition-transform group-hover:scale-110"
+                width={240}
+                height={240}
+                className="w-auto h-[4.5rem] object-contain transition-transform group-hover:scale-110"
                 priority
                 quality={100}
                 unoptimized

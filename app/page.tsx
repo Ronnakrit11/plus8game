@@ -141,7 +141,7 @@ export default async function Home() {
                 alt="Banner"
                 width={1920}
                 height={560}
-                className="w-full h-auto transform hover:scale-[1.02] transition-transform duration-700 ease-out"
+                className="w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] object-cover transform hover:scale-[1.02] transition-transform duration-700 ease-out"
                 priority
                 loading="eager"
                 fetchPriority="high"
