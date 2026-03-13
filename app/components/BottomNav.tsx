@@ -67,7 +67,7 @@ export default function BottomNav() {
       requireAuth: true,
     },
     {
-      href: "http://facebook.com/Infinitygamecenter",
+      href: "http://facebook.com/plus8game",
       label: "ติดต่อ",
       icon: Briefcase,
       requireAuth: false,
