@@ -12,6 +12,8 @@
 # 1. ติดตั้ง dependencies
 npm install
 
+
+
 # 2. รัน sync
 npm run sync:wepay
 ```
