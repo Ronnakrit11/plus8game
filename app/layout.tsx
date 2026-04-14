@@ -20,16 +20,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://plus8game.com"),
+  metadataBase: new URL("https://www.autogamestore.com"),
   title: {
-    default: "plus8game | บริการเติมเกมออนไลน์ เเละจำหน่ายเเอพพรีเมี่ยมราคาถูก",
-    template: "%s | plus8game",
+    default: "AutoGameStore | เติมเกมออนไลน์ราคาถูก ระบบออโต้ 24 ชม. Netflix Spotify",
+    template: "%s | AutoGameStore",
   },
-  description: "เติมเกมออนไลน์ รวดเร็ว ปลอดภัย ราคาถูก รองรับทุกเกมดัง เติมง่ายผ่านระบบอัตโนมัติ",
-  keywords: ["เติมเกม", "topup", "เติมเงินเกม", "ซื้อไอเทม", "เติมเกมออนไลน์", "plus8game"],
-  authors: [{ name: "plus8game" }],
-  creator: "plus8game",
-  publisher: "plus8game",
+  description: "เติมเกมออนไลน์ราคาถูก ระบบออโต้ 24 ชม. ROV Free Fire PUBG ซื้อ Netflix Spotify Premium ไม่ต้องมีบัตรเครดิต จ่ายผ่านพร้อมเพย์ ทรูมันนี่",
+  keywords: ["เติมเกมออนไลน์", "เติมเกมราคาถูก", "เติม ROV", "เติม Free Fire", "Diamond FF", "Netflix ราคาถูก", "Spotify Premium", "เติมเกมพร้อมเพย์", "เติมเกมทรูมันนี่", "autogamestore", "ร้านเติมเกม", "เว็บเติมเกมน่าเชื่อถือ"],
+  authors: [{ name: "AutoGameStore" }],
+  creator: "AutoGameStore",
+  publisher: "AutoGameStore",
   formatDetection: {
     email: false,
     address: false,
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
   
   // Open Graph (Facebook, LinkedIn, etc.)
   openGraph: {
-    title: "plus8game | บริการเติมเกมออนไลน์",
-    description: "เติมเกมออนไลน์ รวดเร็ว ปลอดภัย ราคาถูก รองรับทุกเกมดัง",
-    url: "https://plus8game.com",
-    siteName: "plus8game",
+    title: "AutoGameStore | เติมเกมออนไลน์ราคาถูก 24 ชม.",
+    description: "เติมเกมออนไลน์ราคาถูก ROV Free Fire PUBG Netflix Spotify ระบบออโต้ 24 ชม. ไม่ต้องมีบัตรเครดิต",
+    url: "https://www.autogamestore.com",
+    siteName: "AutoGameStore",
     images: [
       {
-        url: "https://plus8game.com/banner.jpg",
+        url: "https://www.autogamestore.com/banner.jpg",
         width: 1200,
         height: 630,
-        alt: "plus8game - บริการเติมเกมออนไลน์",
+        alt: "AutoGameStore - เติมเกมออนไลน์ราคาถูก",
       },
     ],
     locale: "th_TH",
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "plus8game | บริการเติมเกมออนไลน์",
-    description: "เติมเกมออนไลน์ รวดเร็ว ปลอดภัย ราคาถูก รองรับทุกเกมดัง",
-    images: ["https://plus8game.com/banner.jpg"],
-    creator: "@plus8game",
+    title: "AutoGameStore | เติมเกมออนไลน์ราคาถูก 24 ชม.",
+    description: "เติมเกมออนไลน์ราคาถูก ROV Free Fire PUBG Netflix Spotify ระบบออโต้ 24 ชม.",
+    images: ["https://www.autogamestore.com/banner.jpg"],
+    creator: "@autogamestore",
   },
 
   // Robots

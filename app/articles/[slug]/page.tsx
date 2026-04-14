@@ -110,8 +110,46 @@ export default async function ArticlePage(
     notFound();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": article.title,
+    "description": article.description,
+    "keywords": article.keywords,
+    "datePublished": article.createdAt,
+    "dateModified": article.updatedAt,
+    "author": {
+      "@type": "Organization",
+      "name": "AutoGameStore",
+      "url": "https://www.autogamestore.com",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AutoGameStore",
+      "url": "https://www.autogamestore.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.autogamestore.com/favicon.ico",
+      },
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.autogamestore.com/articles/${article.slug}`,
+    },
+    ...(article.coverImage && {
+      "image": {
+        "@type": "ImageObject",
+        "url": article.coverImage,
+      },
+    }),
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         {/* Back Button */}
         <Link
