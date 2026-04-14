@@ -63,10 +63,15 @@ function ProductsSkeleton() {
   );
 }
 
+function getBaseUrl() {
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+}
+
 // Optimized: Fetch from dedicated featured products API
 async function getFeaturedProducts(): Promise<Product[]> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = getBaseUrl();
 
     const response = await fetch(`${baseUrl}/api/products/featured`, {
       next: { revalidate: 60 }, // ISR: Revalidate every 60 seconds
@@ -84,7 +89,7 @@ async function getFeaturedProducts(): Promise<Product[]> {
 
 async function getFeaturedGames(): Promise<Game[]> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = getBaseUrl();
     const res = await fetch(`${baseUrl}/api/games/featured`, {
       next: { revalidate: 60 },
     });
@@ -100,7 +105,7 @@ async function getFeaturedGames(): Promise<Game[]> {
 
 async function getCards(): Promise<Card[]> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = getBaseUrl();
     const res = await fetch(`${baseUrl}/api/cards`, {
       next: { revalidate: 60 },
     });

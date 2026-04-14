@@ -20,9 +20,14 @@ interface Article {
   published: boolean;
 }
 
+function getBaseUrl() {
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+}
+
 async function getArticle(slug: string): Promise<Article | null> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = getBaseUrl();
     const response = await fetch(`${baseUrl}/api/articles/${slug}`, {
       next: { revalidate: 60 }, // Revalidate every 60 seconds
     });
@@ -42,7 +47,7 @@ async function getArticle(slug: string): Promise<Article | null> {
 // Generate static params for published articles
 export async function generateStaticParams() {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = getBaseUrl();
     const response = await fetch(`${baseUrl}/api/articles`, {
       next: { revalidate: 3600 }, // Revalidate every hour
     });
