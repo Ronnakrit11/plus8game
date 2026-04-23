@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST - อัพเดทยอดเงิน (เติมเงิน/หักเงิน)
+// POST - อัพเดทยอดเงิน (เติมเงิน/หักเงิน) — Admin only
 export async function POST(request: NextRequest) {
   try {
     const session = await auth.api.getSession({
@@ -49,6 +49,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
+      );
+    }
+
+    // Only admin can add or subtract balance via this endpoint
+    const currentUser = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { role: true },
+    });
+
+    if (!currentUser || currentUser.role !== "admin") {
+      return NextResponse.json(
+        { error: "Forbidden" },
+        { status: 403 }
       );
     }
 

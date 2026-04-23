@@ -16,36 +16,68 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { productId, productName, price } = body;
+    const { productId, productName } = body;
 
-    if (!productId || !price) {
+    // Input validation — price is NOT accepted from client
+    if (!productId || typeof productId !== "string") {
       return NextResponse.json(
-        { error: "Product ID and price are required" },
+        { error: "Product ID is required" },
         { status: 400 }
       );
     }
 
-    // Get user balance
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { balance: true, email: true },
+    // Fetch server-side price from DB — never trust client-supplied price
+    const product = await prisma.product.findUnique({
+      where: { id: productId },
+      select: { id: true, name: true, price: true, active: true },
     });
 
-    if (!user) {
+    if (!product) {
       return NextResponse.json(
-        { error: "User not found" },
+        { error: "Product not found" },
         { status: 404 }
       );
     }
 
-    // Check if user has enough balance
-    if (user.balance < price) {
+    if (!product.active) {
       return NextResponse.json(
-        { 
+        { error: "Product is not available" },
+        { status: 400 }
+      );
+    }
+
+    const serverPrice = product.price;
+
+    // Atomic balance check + deduct in a single SQL statement (prevents race condition)
+    // UPDATE user SET balance = balance - price WHERE id = ? AND balance >= price
+    const deductResult = await prisma.user.updateMany({
+      where: {
+        id: session.user.id,
+        balance: { gte: serverPrice },
+      },
+      data: { balance: { decrement: serverPrice } },
+    });
+
+    if (deductResult.count === 0) {
+      // Either user not found or insufficient balance
+      const user = await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { balance: true },
+      });
+
+      if (!user) {
+        return NextResponse.json(
+          { error: "User not found" },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json(
+        {
           error: "ยอดเงินของคุณไม่เพียงพอ",
           message: "ยอดเงินของคุณไม่เพียงพอ",
           balance: user.balance,
-          required: price,
+          required: serverPrice,
         },
         { status: 400 }
       );
@@ -57,6 +89,11 @@ export async function POST(request: NextRequest) {
     // Call purchase API
     const apiKey = process.env.PEAMSUB_API_KEY;
     if (!apiKey) {
+      // Rollback balance deduction
+      await prisma.user.update({
+        where: { id: session.user.id },
+        data: { balance: { increment: serverPrice } },
+      });
       return NextResponse.json(
         { error: "API Key not configured" },
         { status: 500 }
@@ -83,8 +120,14 @@ export async function POST(request: NextRequest) {
     const purchaseData = await purchaseResponse.json();
 
     if (!purchaseResponse.ok || purchaseData.statusCode !== 200) {
+      // Rollback balance deduction if external API fails
+      await prisma.user.update({
+        where: { id: session.user.id },
+        data: { balance: { increment: serverPrice } },
+      });
+
       return NextResponse.json(
-        { 
+        {
           error: "Purchase failed",
           message: purchaseData.message || "เกิดข้อผิดพลาดในการซื้อสินค้า",
         },
@@ -92,20 +135,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Deduct balance
-    const newBalance = user.balance - price;
-    await prisma.user.update({
+    // Fetch updated balance after deduction
+    const updatedUser = await prisma.user.findUnique({
       where: { id: session.user.id },
-      data: { balance: newBalance },
+      select: { balance: true },
     });
 
     // Save purchase history
     await prisma.purchaseHistory.create({
       data: {
         userId: session.user.id,
-        productId: productId.toString(),
-        productName: productName,
-        price: price,
+        productId: productId,
+        productName: productName || product.name,
+        price: serverPrice,
         prize: purchaseData.data, // ข้อมูลสินค้าที่ได้รับ
         reference: reference,
         status: "success",
@@ -119,8 +161,8 @@ export async function POST(request: NextRequest) {
       data: {
         product: purchaseData.data,
         reference: reference,
-        price: price,
-        newBalance: newBalance,
+        price: serverPrice,
+        newBalance: updatedUser?.balance ?? 0,
       },
     });
 
